@@ -61,7 +61,7 @@ router.get("/", (_req, res) => {
 
 router.get("/:slug", async (req, res) => {
   const destination = await useLink(req.params.slug.toLowerCase());
-  res.redirect(302, destination ?? NOT_FOUND_URL);
+  res.redirect(302, destination ?? NOT_FOUND_URL.replaceAll("{slug}", encodeURIComponent(req.params.slug)));
 });
 
 function isWebUrl(value: string) {
