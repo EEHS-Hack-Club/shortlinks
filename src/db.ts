@@ -42,9 +42,10 @@ export async function listLinks(): Promise<Link[]> {
 }
 
 // Counts the click and returns where to send the visitor, or null if the slug doesn't exist.
-export async function useLink(slug: string): Promise<string | null> {
+// With withPath, only links whose destination has a {path} placeholder count.
+export async function useLink(slug: string, withPath = false): Promise<string | null> {
   const res = await db.query(
-    "UPDATE links SET clicks = clicks + 1 WHERE slug = $1 RETURNING destination",
+    `UPDATE links SET clicks = clicks + 1 WHERE slug = $1${withPath ? " AND destination LIKE '%{path}%'" : ""} RETURNING destination`,
     [slug],
   );
   return res.rows[0]?.destination ?? null;

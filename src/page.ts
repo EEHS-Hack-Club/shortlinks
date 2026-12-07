@@ -82,7 +82,7 @@ ${error ? `<div class="msg error">${escape(error)}</div>` : ""}
   <input name="destination" type="url" placeholder="https://..." required>
   <button>Save</button>
 </form>
-<p class="hint">Saving a slug that already exists changes where it points.</p>
+<p class="hint">Saving a slug that already exists changes where it points. Put <code>{path}</code> in the destination to pass on anything after the slug: <code>gh</code> → <code>https://github.com/you/{path}</code> sends <code>gh/repo</code> to <code>github.com/you/repo</code>.</p>
 <table>
   <thead><tr><th>Slug</th><th>Destination</th><th>Clicks</th><th>Added / edited by</th><th></th></tr></thead>
   <tbody>${rows || `<tr><td colspan="5">No links yet.</td></tr>`}</tbody>

@@ -61,7 +61,16 @@ router.get("/", (_req, res) => {
 
 router.get("/:slug", async (req, res) => {
   const destination = await useLink(req.params.slug.toLowerCase());
-  res.redirect(302, destination ?? NOT_FOUND_URL.replaceAll("{slug}", encodeURIComponent(req.params.slug)));
+  if (destination) return res.redirect(302, destination.replaceAll("{path}", ""));
+  res.redirect(302, NOT_FOUND_URL.replaceAll("{slug}", encodeURIComponent(req.params.slug)));
+});
+
+// A link whose destination has {path} passes on the rest of the URL, e.g. gh/repo -> github.com/you/repo.
+router.get("/:slug/*rest", async (req, res, next) => {
+  const destination = await useLink(req.params.slug.toLowerCase(), true);
+  if (!destination) return next();
+  const rest = req.params.rest.map(encodeURIComponent).join("/");
+  res.redirect(302, destination.replaceAll("{path}", rest));
 });
 
 function isWebUrl(value: string) {
